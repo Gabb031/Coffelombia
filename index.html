@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffelombia | Café de Origen, Cultura y Experiencia en Bogotá</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Editorial cálida) & Plus Jakarta Sans (Legibilidad moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pergamino: '#FAF6F0',
+            crema: '#F2EAE0',
+            espresso: '#2C1A12',
+            tostion: '#4A2E20',
+            terracota: '#B84A27',
+            terracotaDark: '#963A1D',
+            cafetal: '#2E4A36',
+            cafetalLight: '#E6EFE8',
+            dorado: '#C8963E',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C1A12;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B5A5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B84A27;
+    }
+    .tab-active {
+      background-color: #2C1A12;
+      color: #FAF6F0;
+      border-color: #2C1A12;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracota selection:text-white">
+
+  <!-- =========================================================
+       BARRA SUPERIOR: NOTA DE COMERCIO EXTERIOR & SELECTORES
+       ========================================================= -->
+  <div class="bg-espresso text-pergamino text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="inline-block w-2 h-2 rounded-full bg-dorado animate-pulse"></span>
+        <span data-i18n="topBanner">Tienda Física en Plaza Imperial (Bogotá) • Exportación FOB & Envíos a toda Colombia</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Selector de Divisa -->
+        <div class="flex items-center gap-1 bg-tostion/80 px-2.5 py-1 rounded-lg border border-white/10">
+          <i class="fa-solid fa-coins text-dorado text-[11px]"></i>
+          <select id="currencySelect" aria-label="Seleccionar Moneda" class="bg-transparent text-pergamino font-semibold focus:outline-none cursor-pointer text-xs">
+            <option value="COP" class="text-espresso">COP ($)</option>
+            <option value="USD" class="text-espresso">USD (FOB $)</option>
+            <option value="EUR" class="text-espresso">EUR (€)</option>
+            <option value="BRL" class="text-espresso">BRL (R$)</option>
+            <option value="JPY" class="text-espresso">JPY (¥)</option>
+          </select>
+        </div>
+
+        <!-- Selector de Idioma (5 Idiomas) -->
+        <div class="flex items-center gap-1 bg-tostion/80 px-2.5 py-1 rounded-lg border border-white/10">
+          <i class="fa-solid fa-globe text-dorado text-[11px]"></i>
+          <select id="langSelect" aria-label="Seleccionar Idioma" class="bg-transparent text-pergamino font-semibold focus:outline-none cursor-pointer text-xs">
+            <option value="es" class="text-espresso">ES • Español</option>
+            <option value="en" class="text-espresso">EN • English</option>
+            <option value="fr" class="text-espresso">FR • Français</option>
+            <option value="pt" class="text-espresso">PT • Português</option>
+            <option value="ja" class="text-espresso">JA • 日本語</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVEGACIÓN PRINCIPAL
+       ========================================================= -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo Vectorial SVG Coffelombia -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-espresso flex items-center justify-center shadow-md group-hover:bg-terracota transition-colors duration-300">
+          <svg class="w-7 h-7 text-pergamino" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Montañas Andinas -->
+            <path d="M8 44L22 22L33 37L43 25L56 44H8Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Grano de café estilizado en el centro -->
+            <ellipse cx="32" cy="46" rx="10" ry="6.5" fill="#FAF6F0"/>
+            <path d="M24 46C29 44 35 48 40 46" stroke="#2C1A12" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-editorial text-2xl font-bold tracking-tight text-espresso block leading-none">Coffelombia</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-terracota font-semibold">Origen & Cultura</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-espresso/85">
+        <a href="#alianza" class="hover:text-terracota transition-colors" data-i18n="navOrigin">Origen & Alianza</a>
+        <a href="#catalogo" class="hover:text-terracota transition-colors" data-i18n="navCatalog">Portafolio (24)</a>
+        <a href="#guias" class="hover:text-terracota transition-colors" data-i18n="navGuides">Guía Casera</a>
+        <a href="#experiencias" class="hover:text-terracota transition-colors" data-i18n="navExperiences">Catas & B2B</a>
+        <a href="#resenas" class="hover:text-terracota transition-colors" data-i18n="navReviews">Reseñas</a>
+        <a href="#ubicacion" class="hover:text-terracota transition-colors" data-i18n="navLocation">Tienda Bogotá</a>
+      </nav>
+
+      <!-- Acciones: Carrito + Menú Móvil -->
+      <div class="flex items-center gap-3">
+        <button id="openCartBtn" class="relative flex items-center gap-2.5 bg-espresso hover:bg-terracota text-pergamino px-4 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-sm">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="hidden sm:inline" data-i18n="cartBtn">Mi Pedido</span>
+          <span id="cartCountBadge" class="bg-terracota text-white text-xs font-bold px-2 py-0.5 rounded-full border border-pergamino/30">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" aria-label="Menú" class="lg:hidden p-2.5 rounded-xl border border-espresso/15 text-espresso hover:bg-crema">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-pergamino border-b border-espresso/10 px-4 py-4 space-y-2">
+      <a href="#alianza" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navOrigin">Origen & Alianza</a>
+      <a href="#catalogo" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navCatalog">Portafolio (24)</a>
+      <a href="#guias" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navGuides">Guía Casera</a>
+      <a href="#experiencias" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navExperiences">Catas & B2B</a>
+      <a href="#resenas" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navReviews">Reseñas</a>
+      <a href="#ubicacion" class="block py-2 px-3 rounded-lg hover:bg-crema font-semibold" data-i18n="navLocation">Tienda Bogotá</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION: EXPERIENCIA ACOGEDORA Y CULTURA COLOMBIANA
+       ========================================================= -->
+  <section id="inicio" class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Texto Hero -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cafetalLight text-cafetal text-xs font-bold tracking-wide">
+            <i class="fa-solid fa-seedling"></i>
+            <span data-i18n="heroBadge">Alianza Directa: Eje Cafetero & Tolima • Bogotá</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.1]" data-i18n="heroTitle">
+            No solo tomamos café: vivimos la cultura de nuestra tierra en cada taza.
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso/80 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            En Coffelombia unimos el trabajo honesto de familias caficultoras del Tolima y el Eje Cafetero con una experiencia cálida y acogedora en Bogotá. Llévalo a casa, compártelo en nuestra tienda o expórtalo al mundo.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalogo" class="bg-terracota hover:bg-terracotaDark text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg shadow-terracota/20 transition-all flex items-center gap-2">
+              <span data-i18n="heroCtaPrimary">Explorar las 24 Referencias</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+            <a href="#experiencias" class="bg-crema hover:bg-espresso hover:text-pergamino text-espresso font-semibold px-6 py-3.5 rounded-2xl border border-espresso/15 transition-all flex items-center gap-2">
+              <i class="fa-solid fa-mug-hot text-terracota"></i>
+              <span data-i18n="heroCtaSecondary">Reservar Cata o Cotizar B2B</span>
+            </a>
+          </div>
+
+          <!-- Indicadores de Confianza -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-xl">
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-espresso">24</p>
+              <p class="text-xs text-espresso/70 font-medium" data-i18n="statRefs">Referencias en Portafolio</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-cafetal">100%</p>
+              <p class="text-xs text-espresso/70 font-medium" data-i18n="statDirect">Alianza Campesina Directa</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-terracota">FOB</p>
+              <p class="text-xs text-espresso/70 font-medium" data-i18n="statExport">Importación & Exportación</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Hero (Espacio preparado para foto real de finca/tostión) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-tostion">
+            <img
+              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x1000/2C1A12/FAF6F0?text=Coffelombia+Finca+%26+Tosti%C3%B3n'"
+              alt="Granos de café colombiano recién tostados en Coffelombia"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-pergamino space-y-2">
+              <span class="inline-block bg-terracota text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">
+                Bogotá • Plaza Imperial
+              </span>
+              <p class="font-editorial text-xl leading-snug" data-i18n="heroCardQuote">
+                "Desde que llegas hasta que te vas, queremos que sientas el abrazo de nuestras montañas cafeteras."
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta flotante de notas -->
+          <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-espresso/10 absolute -bottom-5 -left-6 max-w-xs">
+            <div class="w-11 h-11 rounded-xl bg-cafetalLight text-cafetal flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-award text-xl"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-espresso" data-i18n="heroFloatTitle">Tueste Fresco Semanal</p>
+              <p class="text-[11px] text-espresso/70" data-i18n="heroFloatDesc">Grano entero, molido a medida y almendra verde.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. NUESTRA ALIANZA Y CULTURA (STORYTELLING REAL)
+       ========================================================= -->
+  <section id="alianza" class="py-16 lg:py-24 bg-crema/70 border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracota" data-i18n="originEyebrow">Nuestra Esencia</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-espresso" data-i18n="originTitle">
+          De las manos campesinas del Tolima y Eje Cafetero a tu mesa
+        </h2>
+        <p class="text-espresso/80 text-base sm:text-lg" data-i18n="originSubtitle">
+          Creemos que el café colombiano merece presentarse con calidez, respeto y orgullo cultural. Trabajamos hombro a hombro con caficultores aliados para garantizar comercio justo y trazabilidad real.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Tarjeta 1: Eje Cafetero -->
+        <div class="bg-pergamino rounded-3xl overflow-hidden border border-espresso/10 shadow-sm flex flex-col">
+          <div class="h-52 overflow-hidden relative">
+            <img
+              src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/2E4A36/FAF6F0?text=Eje+Cafetero'"
+              alt="Paisaje caficultor Eje Cafetero"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 bg-espresso/90 text-pergamino text-xs font-bold px-3 py-1 rounded-full">
+              Quindío • Caldas • Risaralda
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-bold text-espresso mb-2" data-i18n="cardEjeTitle">Tradición del Eje Cafetero</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed" data-i18n="cardEjeDesc">
+                Perfiles balanceados con notas clásicas a panela, cacao, nuez y procesos Honey y Naturales que honran la herencia cafetera de nuestras cordilleras.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-espresso/10 text-xs font-semibold text-cafetal flex items-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span data-i18n="cardEjeTag">6 Referencias Tostadas + Almendra</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Tolima -->
+        <div class="bg-pergamino rounded-3xl overflow-hidden border border-espresso/10 shadow-sm flex flex-col">
+          <div class="h-52 overflow-hidden relative">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/B84A27/FAF6F0?text=Origen+Tolima'"
+              alt="Café de especialidad del Tolima"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 bg-terracota text-white text-xs font-bold px-3 py-1 rounded-full">
+              Planadas • Líbano • Chaparral • Cajamarca
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-bold text-espresso mb-2" data-i18n="cardTolimaTitle">Especialidad del Tolima</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed" data-i18n="cardTolimaDesc">
+                Cafés de alta montaña cultivados por familias resilientes. Microlotes exóticos como Pink Bourbon y procesos de altura con acidez vibrante y notas florales.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-espresso/10 text-xs font-semibold text-terracota flex items-center gap-2">
+              <i class="fa-solid fa-star"></i>
+              <span data-i18n="cardTolimaTag">Especialidad de la Casa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Experiencia en Bogotá -->
+        <div class="bg-pergamino rounded-3xl overflow-hidden border border-espresso/10 shadow-sm flex flex-col">
+          <div class="h-52 overflow-hidden relative">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/4A2E20/FAF6F0?text=Tienda+Bogot%C3%A1'"
+              alt="Experiencia de café en tienda Bogotá"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 bg-cafetal text-white text-xs font-bold px-3 py-1 rounded-full">
+              Suba, Bogotá
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-bold text-espresso mb-2" data-i18n="cardExpTitle">Hospitalidad Colombiana</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed" data-i18n="cardExpDesc">
+                En nuestra tienda de Plaza Imperial no solo compras café: te guiamos en métodos de filtrado, catas sensoriales y asesoría para tu hogar o negocio.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-espresso/10 text-xs font-semibold text-espresso flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-terracota"></i>
+              <span>Plaza Imperial • Av. Calle 145</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CATÁLOGO OFICIAL COFFELOMBIA (24 REFERENCIAS INTERACTIVAS)
+       ========================================================= -->
+  <section id="catalogo" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado Catálogo -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracota" data-i18n="catalogEyebrow">Portafolio Oficial • 24 Referencias</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-espresso" data-i18n="catalogTitle">
+            Nuestros Cafés, Almendra Verde y Métodos
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/75" data-i18n="catalogDesc">
+            Selecciona presentación, gramaje o tipo de molienda directamente en cada ficha. Los precios institucionales (5kg y 10kg) incluyen descuento por volumen automático.
+          </p>
+        </div>
+
+        <!-- Buscador rápido -->
+        <div class="relative w-full lg:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-espresso/40 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar origen, notas, método..."
+            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracota"
+          />
+        </div>
+      </div>
+
+      <!-- Pestañas de las 5 Líneas de Producto -->
+      <div class="flex flex-wrap gap-2.5 mb-8" id="categoryTabs">
+        <button data-cat="all" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <span data-i18n="tabAll">Todas (24)</span>
+        </button>
+        <button data-cat="eje" class="tab-btn bg-white hover:bg-crema text-espresso px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <i class="fa-solid fa-mountain-sun mr-1.5 text-cafetal"></i>
+          <span data-i18n="tabEje">1. Eje Cafetero (6)</span>
+        </button>
+        <button data-cat="tolima" class="tab-btn bg-white hover:bg-crema text-espresso px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <i class="fa-solid fa-award mr-1.5 text-terracota"></i>
+          <span data-i18n="tabTolima">2. Origen Tolima (6)</span>
+        </button>
+        <button data-cat="verde" class="tab-btn bg-white hover:bg-crema text-espresso px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <i class="fa-solid fa-seedling mr-1.5 text-cafetal"></i>
+          <span data-i18n="tabVerde">3. Café Verde / Almendra (3)</span>
+        </button>
+        <button data-cat="conveniencia" class="tab-btn bg-white hover:bg-crema text-espresso px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <i class="fa-solid fa-box-open mr-1.5 text-dorado"></i>
+          <span data-i18n="tabConv">4. Conveniencia & Subproductos (4)</span>
+        </button>
+        <button data-cat="accesorios" class="tab-btn bg-white hover:bg-crema text-espresso px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-espresso/15 transition-all">
+          <i class="fa-solid fa-mug-saucer mr-1.5 text-tostion"></i>
+          <span data-i18n="tabAcc">5. Accesorios & Métodos (5)</span>
+        </button>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+      <!-- Nota Legal Comercio Internacional FOB / TRM -->
+      <div class="mt-10 p-5 rounded-2xl bg-crema border border-espresso/10 flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs text-espresso/80">
+        <div class="w-10 h-10 rounded-xl bg-espresso text-dorado flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-ship text-base"></i>
+        </div>
+        <p class="leading-relaxed" data-i18n="fobDisclaimer">
+          <strong>Nota Comercial & Exportación:</strong> Precios base expresados en USD FOB Puerto Colombia y equivalentes referenciales. Pagos nacionales en COP o internacionales en EUR, BRL o JPY se liquidarán a la Tasa Representativa del Mercado (TRM) vigente al día de la facturación.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. GUÍA CASERA DE PREPARACIÓN (VALOR EDUCATIVO)
+       ========================================================= -->
+  <section id="guias" class="py-16 lg:py-24 bg-espresso text-pergamino">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-dorado" data-i18n="guideEyebrow">Escuela en Casa</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="guideTitle">
+          Prepara tu Coffelombia como un barista en casa
+        </h2>
+        <p class="text-pergamino/75 text-sm sm:text-base" data-i18n="guideSubtitle">
+          El secreto de una gran taza está en la proporción exacta, la molienda adecuada y el tiempo de extracción. Aquí tienes nuestras recetas base.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Método 1: V60 -->
+        <div class="bg-tostion/60 border border-white/10 rounded-3xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-terracota/20 text-dorado text-xs font-bold">Filtrado Limpio</span>
+            <i class="fa-solid fa-filter text-dorado text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Método V60</h3>
+          <p class="text-xs text-pergamino/75" data-i18n="v60Ideal">Ideal para: Tolima Planadas, Pink Bourbon y Cajamarca Exótico.</p>
+          <div class="grid grid-cols-3 gap-2 py-3 border-y border-white/10 text-center">
+            <div>
+              <p class="text-dorado font-bold text-sm">18 g</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideCoffee">Café Medio</p>
+            </div>
+            <div>
+              <p class="text-dorado font-bold text-sm">300 ml</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideWater">Agua 92°C</p>
+            </div>
+            <div>
+              <p class="text-dorado font-bold text-sm">2:45 min</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideTime">Tiempo</p>
+            </div>
+          </div>
+          <ol class="text-xs text-pergamino/85 space-y-2 list-decimal list-inside">
+            <li data-i18n="v60Step1">Purga el filtro de papel con agua caliente para eliminar sabor a celulosa.</li>
+            <li data-i18n="v60Step2">Agrega el café (molienda media-fina) y vierte 50ml por 35s (pre-infusión).</li>
+            <li data-i18n="v60Step3">Completa los 300ml en vertidos circulares suaves hasta el minuto 2:45.</li>
+          </ol>
+        </div>
+
+        <!-- Método 2: Prensa Francesa -->
+        <div class="bg-tostion/60 border border-white/10 rounded-3xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-cafetal/40 text-emerald-300 text-xs font-bold">Cuerpo Cremoso</span>
+            <i class="fa-solid fa-mug-hot text-emerald-300 text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Prensa Francesa</h3>
+          <p class="text-xs text-pergamino/75" data-i18n="fpIdeal">Ideal para: Quindío Miel, Caldas Reserva y Blend de la Casa.</p>
+          <div class="grid grid-cols-3 gap-2 py-3 border-y border-white/10 text-center">
+            <div>
+              <p class="text-emerald-300 font-bold text-sm">20 g</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideCoarse">Molienda Gruesa</p>
+            </div>
+            <div>
+              <p class="text-emerald-300 font-bold text-sm">300 ml</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideWater">Agua 93°C</p>
+            </div>
+            <div>
+              <p class="text-emerald-300 font-bold text-sm">4:00 min</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="guideTime">Tiempo</p>
+            </div>
+          </div>
+          <ol class="text-xs text-pergamino/85 space-y-2 list-decimal list-inside">
+            <li data-i18n="fpStep1">Coloca el café molido grueso en el fondo de la jarra de borosilicato.</li>
+            <li data-i18n="fpStep2">Vierte toda el agua caliente, revuelve suavemente y tapa sin bajar el émbolo.</li>
+            <li data-i18n="fpStep3">Al minuto 4:00 presiona despacio y sirve de inmediato para no sobre-extraer.</li>
+          </ol>
+        </div>
+
+        <!-- Método 3: Greca / Italiana -->
+        <div class="bg-tostion/60 border border-white/10 rounded-3xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-terracota/30 text-orange-300 text-xs font-bold">Intenso & Tradicional</span>
+            <i class="fa-solid fa-fire-burner text-orange-300 text-xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Greca / Italiana</h3>
+          <p class="text-xs text-pergamino/75" data-i18n="mokaIdeal">Ideal para: Risaralda Intenso y Líbano Altura.</p>
+          <div class="grid grid-cols-3 gap-2 py-3 border-y border-white/10 text-center">
+            <div>
+              <p class="text-orange-300 font-bold text-sm" data-i18n="mokaBasket">Canasta Llena</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="mokaFine">Sin prensar</p>
+            </div>
+            <div>
+              <p class="text-orange-300 font-bold text-sm" data-i18n="mokaValve">Hasta Válvula</p>
+              <p class="text-[11px] text-pergamino/60" data-i18n="mokaPreheated">Agua tibia</p>
+            </div>
+            <div>
+              <p class="text-orange-300 font-bold text-sm" data-i18n="mokaHeat">Fuego Bajo</p>
+              <p class="text-[11px] text-pergamino/60">3 - 4 min</p>
+            </div>
+          </div>
+          <ol class="text-xs text-pergamino/85 space-y-2 list-decimal list-inside">
+            <li data-i18n="mokaStep1">Llena la base con agua previamente calentada hasta justo debajo de la válvula.</li>
+            <li data-i18n="mokaStep2">Llena el filtro con café molienda media-fina y nivela sin compactar.</li>
+            <li data-i18n="mokaStep3">Lleva a fuego bajo con tapa abierta; retira apenas empiece a burbujear suave.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. EXPERIENCIAS EN BOGOTÁ & COTIZACIONES MAYORISTAS / EXPORTACIÓN
+       ========================================================= -->
+  <section id="experiencias" class="py-16 lg:py-24 bg-crema/60 border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Info lateral -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracota" data-i18n="expEyebrow">Experiencias & Negocios</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-espresso" data-i18n="expTitle">
+            Reserva tu cata en Bogotá o cotiza café para tu empresa
+          </h2>
+          <p class="text-espresso/80 text-sm sm:text-base leading-relaxed" data-i18n="expDesc">
+            Ya sea que quieras venir a vivir una tarde de métodos filtrados en nuestra tienda de Plaza Imperial o necesites abastecer tu cafetería, hotel o importación en almendra verde, nuestro equipo te atiende directamente.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-pergamino border border-espresso/10">
+              <div class="w-10 h-10 rounded-xl bg-terracota/15 text-terracota flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-mug-hot"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-espresso text-sm" data-i18n="expCard1Title">Catas Sensoriales & Mesa en Tienda</h4>
+                <p class="text-xs text-espresso/75 mt-1" data-i18n="expCard1Desc">Degustación guiada de orígenes Tolima y Eje Cafetero para parejas, turistas y grupos.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-pergamino border border-espresso/10">
+              <div class="w-10 h-10 rounded-xl bg-cafetalLight text-cafetal flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-espresso text-sm" data-i18n="expCard2Title">Bultos Institucionales & Exportación FOB</h4>
+                <p class="text-xs text-espresso/75 mt-1" data-i18n="expCard2Desc">Presentaciones de 5kg, 10kg en tostado o sacos de almendra verde (1kg a 70kg) con perfilación a medida.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Directo a WhatsApp -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-espresso/10">
+          <h3 class="text-2xl font-bold text-espresso mb-2" data-i18n="formTitle">Solicitud Directa Coffelombia</h3>
+          <p class="text-xs text-espresso/65 mb-6" data-i18n="formSubtitle">Completa los datos y te conectaremos al instante con nuestro asesor en WhatsApp (+57 322 2903343).</p>
+
+          <form id="experienceForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="formName">Nombre Completo / Empresa *</label>
+                <input type="text" id="expName" required placeholder="Ej. Camila Rodríguez / Café del Sur" class="w-full px-4 py-3 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="formType">Tipo de Solicitud *</label>
+                <select id="expType" class="w-full px-4 py-3 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota">
+                  <option value="Reserva Cata / Experiencia en Tienda (Plaza Imperial)">Reserva Cata / Experiencia en Tienda</option>
+                  <option value="Cotización Mayorista / Institucional (5kg - 10kg)">Cotización Mayorista / Institucional (5kg - 10kg)</option>
+                  <option value="Cotización Café Verde / Exportación FOB">Cotización Café Verde / Exportación FOB</option>
+                  <option value="Asesoría Personalizada de Compra">Asesoría Personalizada de Compra</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="formDate">Fecha Estimada / Volumen</label>
+                <input type="text" id="expDetail" placeholder="Ej. Sábado 4:00 PM (2 personas) o 20kg mensuales" class="w-full px-4 py-3 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="formCity">Ciudad / País</label>
+                <input type="text" id="expCity" placeholder="Ej. Bogotá, Colombia / Madrid, España" class="w-full px-4 py-3 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="formNotes">Comentarios o Orígenes de Interés</label>
+              <textarea id="expNotes" rows="3" placeholder="Cuéntanos qué perfiles te gustan (dulces, cítricos, intensos) o qué necesitas..." class="w-full px-4 py-3 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-cafetal hover:bg-espresso text-white font-bold py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span data-i18n="formSubmit">Enviar Solicitud por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. MURO DE RESEÑAS Y EXPERIENCIAS DE CLIENTES (NUEVO AÑADIDO)
+       ========================================================= -->
+  <section id="resenas" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracota" data-i18n="reviewsEyebrow">Comunidad Coffelombia</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-espresso" data-i18n="reviewsTitle">
+            Lo que dicen quienes ya vivieron la experiencia
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/75" data-i18n="reviewsSubtitle">
+            Tu opinión nos ayuda a seguir honrando el trabajo de nuestros caficultores. Cuéntanos qué tal estuvo tu café o tu visita a nuestra tienda en Suba.
+          </p>
+        </div>
+
+        <!-- Resumen de calificación -->
+        <div class="bg-crema px-5 py-3.5 rounded-2xl border border-espresso/10 flex items-center gap-4">
+          <div class="text-3xl font-editorial font-bold text-espresso" id="avgRatingDisplay">4.9</div>
+          <div>
+            <div class="flex text-dorado text-sm">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-espresso/70 mt-0.5"><span id="totalReviewsCount">4</span> <span data-i18n="reviewsVerified">reseñas de clientes</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulario para dejar reseña -->
+        <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-3xl border border-espresso/10 shadow-md">
+          <h3 class="text-xl font-bold text-espresso mb-1" data-i18n="leaveReviewTitle">Comparte tu reseña</h3>
+          <p class="text-xs text-espresso/65 mb-5" data-i18n="leaveReviewSub">Tu comentario se publicará inmediatamente en nuestro muro.</p>
+
+          <form id="reviewForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1.5" data-i18n="revRating">Calificación *</label>
+              <div class="flex items-center gap-2 text-2xl cursor-pointer" id="starSelector">
+                <button type="button" data-star="1" class="star-btn text-dorado transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="2" class="star-btn text-dorado transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="3" class="star-btn text-dorado transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="4" class="star-btn text-dorado transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="5" class="star-btn text-dorado transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+              </div>
+              <input type="hidden" id="reviewRatingValue" value="5" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1" data-i18n="revName">Tu Nombre *</label>
+                <input type="text" id="revNameInput" required placeholder="Ej. Andrés Gómez" class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1" data-i18n="revOrigin">Ciudad / País</label>
+                <input type="text" id="revCityInput" placeholder="Ej. Bogotá / París" class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1" data-i18n="revProduct">¿Qué café o experiencia probaste?</label>
+              <select id="revProductSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota">
+                <option value="Experiencia en Tienda Plaza Imperial">Experiencia en Tienda Plaza Imperial</option>
+                <option value="Coffelombia Pink Bourbon (Microlote)">Coffelombia Pink Bourbon (Microlote)</option>
+                <option value="Coffelombia Quindío Miel (Honey)">Coffelombia Quindío Miel (Honey)</option>
+                <option value="Coffelombia Planadas Origen (Tolima)">Coffelombia Planadas Origen (Tolima)</option>
+                <option value="Coffelombia Blend de la Casa">Coffelombia Blend de la Casa</option>
+                <option value="Pedido Institucional / Café Verde">Pedido Institucional / Café Verde</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1" data-i18n="revComment">Tu Comentario *</label>
+              <textarea id="revCommentInput" required rows="3" placeholder="Cuéntanos sobre el aroma, la atención o tu experiencia..." class="w-full px-3.5 py-2.5 rounded-xl bg-pergamino/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracota"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-terracota hover:bg-terracotaDark text-white font-bold py-3 px-5 rounded-xl transition-all shadow-md">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i>
+              <span data-i18n="revSubmit">Publicar Reseña</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Lista de reseñas -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4" id="reviewsList">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. UBICACIÓN REAL EN BOGOTÁ Y FOOTER
+       ========================================================= -->
+  <footer id="ubicacion" class="bg-espresso text-pergamino pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Marca y Descripción -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-terracota flex items-center justify-center">
+              <i class="fa-solid fa-mug-hot text-white text-lg"></i>
+            </div>
+            <span class="font-editorial text-2xl font-bold text-white">Coffelombia</span>
+          </div>
+          <p class="text-sm text-pergamino/75 leading-relaxed" data-i18n="footerDesc">
+            Tienda física, tostión de origen e importadora/exportadora de café colombiano. Alianza directa con caficultores del Eje Cafetero y Tolima.
+          </p>
+          <div class="pt-2 space-y-2 text-sm">
+            <p class="flex items-start gap-2.5 text-pergamino/90">
+              <i class="fa-solid fa-location-dot text-dorado mt-1"></i>
+              <span><strong>Sede Bogotá:</strong> Plaza Imperial Centro Comercial, Avenida Calle 145, Suba, Bogotá, Cundinamarca.</span>
+            </p>
+            <p class="flex items-center gap-2.5 text-pergamino/90">
+              <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+              <a href="https://wa.me/573222903343" target="_blank" class="hover:text-dorado transition-colors">+57 322 290 3343</a>
+            </p>
+            <p class="flex items-center gap-2.5 text-pergamino/90">
+              <i class="fa-solid fa-mobile-screen-button text-dorado"></i>
+              <span><strong>Nequi Oficial:</strong> 319 358 3182</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Horarios y Enlaces -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="font-editorial text-lg font-bold text-white" data-i18n="footerHoursTitle">Horarios de Atención</h4>
+          <ul class="text-sm text-pergamino/75 space-y-2">
+            <li><span class="text-white font-semibold">Lunes a Sábado:</span> 9:00 AM – 8:00 PM</li>
+            <li><span class="text-white font-semibold">Domingos y Festivos:</span> 10:00 AM – 7:00 PM</li>
+            <li class="pt-2 text-xs text-dorado">Envíos nacionales en Colombia y despachos FOB internacionales.</li>
+          </ul>
+        </div>
+
+        <!-- Mapa Embebido Real Plaza Imperial Suba -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-white/15 h-56 bg-tostion">
+            <iframe
+              title="Ubicación Coffelombia Plaza Imperial Suba"
+              src="https://www.google.com/maps?q=Plaza%20Imperial%20Centro%20Comercial,%20Av.%20Calle%20145,%20Suba,%20Bogot%C3%A1&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pergamino/60">
+        <p>© 2026 Coffelombia. Todos los derechos reservados.</p>
+        <p>Cultura Cafetera Colombiana • Eje Cafetero & Tolima</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DRAWER CARRITO DE COMPRAS & PAGO NEQUI / WHATSAPP
+       ========================================================= -->
+  <div id="cartOverlay" class="fixed inset-0 bg-espresso/60 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div id="cartDrawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-pergamino shadow-2xl flex flex-col justify-between overflow-hidden">
+      <!-- Header Carrito -->
+      <div class="p-5 bg-espresso text-pergamino flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-bag-shopping text-dorado"></i>
+          <h3 class="font-editorial text-xl font-bold" data-i18n="cartDrawerTitle">Tu Pedido Coffelombia</h3>
+        </div>
+        <button id="closeCartBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-terracota flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Lista de Items + Checkout Nequi -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <div id="cartItemsContainer" class="space-y-3">
+          <!-- Items del carrito -->
+        </div>
+
+        <!-- Bloque de Pago Nequi y Datos de Envío (visible cuando hay productos) -->
+        <div id="checkoutSection" class="hidden space-y-4 pt-4 border-t border-espresso/15">
+          <!-- Tarjeta Nequi -->
+          <div class="p-4 rounded-2xl bg-espresso text-pergamino space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-dorado">Pago Digital Nequi</span>
+              <span class="px-2 py-0.5 rounded bg-terracota text-white text-[10px] font-bold">Sin Comisiones</span>
+            </div>
+            <p class="text-xs text-pergamino/80">Realiza tu transferencia al número oficial de Coffelombia y adjunta el comprobante en WhatsApp:</p>
+            <div class="flex items-center justify-between bg-tostion px-3.5 py-2.5 rounded-xl border border-white/10">
+              <div>
+                <p class="text-[10px] text-pergamino/60 uppercase">Número Nequi</p>
+                <p class="font-mono text-base font-bold text-white tracking-wider" id="nequiNumberText">319 358 3182</p>
+              </div>
+              <button type="button" id="copyNequiBtn" class="bg-dorado hover:bg-white text-espresso text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">
+                <i class="fa-regular fa-copy mr-1"></i>Copiar
+              </button>
+            </div>
+          </div>
+
+          <!-- Datos de Entrega -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-espresso">Datos de Entrega</h4>
+            <input type="text" id="customerName" placeholder="Tu Nombre Completo *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+            <select id="deliveryMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracota">
+              <option value="Recoger en Tienda (Plaza Imperial, Suba)">Recoger en Tienda (Plaza Imperial, Suba)</option>
+              <option value="Domicilio en Bogotá">Domicilio en Bogotá</option>
+              <option value="Envío Nacional Colombia">Envío Nacional Colombia</option>
+              <option value="Cotización Envío Internacional FOB">Cotización Envío Internacional FOB</option>
+            </select>
+            <input type="text" id="customerAddress" placeholder="Dirección / Barrio / Ciudad (si aplica envío)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracota" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Carrito con Total y Botón WhatsApp -->
+      <div class="p-5 bg-white border-t border-espresso/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-espresso/75" data-i18n="cartTotalLabel">Total Estimado:</span>
+          <span class="font-editorial text-2xl font-bold text-espresso" id="cartTotalAmount">$0</span>
+        </div>
+        <button id="sendOrderWhatsappBtn" disabled class="w-full bg-cafetal disabled:opacity-40 hover:bg-espresso text-white font-bold py-3.5 px-5 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span data-i18n="cartCheckoutBtn">Confirmar Pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación (Reemplazo elegante de alert) -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-espresso text-pergamino px-5 py-3 rounded-2xl shadow-2xl border border-dorado/40 text-sm font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-dorado"></i>
+    <span id="toastMessage">Acción completada</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: PORTAFOLIO (24), MULTI-MONEDA, 5 IDIOMAS Y CARRITO
+       ========================================================= -->
+  <script>
+    // 1. PORTAFOLIO OFICIAL DE 24 REFERENCIAS CON PRECIOS EXACTOS
+    // Base: 500g para tostado, 1kg para café verde, Unidad estándar para conveniencia/accesorios
+    const PRODUCTS = [
+      // --- 1. LÍNEA ORIGEN EJE CAFETERO (CAFÉ TOSTADO) ---
+      {
+        id: 1,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Quindío • Eje Cafetero',
+        name: 'Coffelombia Quindío Clásico',
+        process: 'Lavado • Tueste Medio',
+        notes: 'Panela, nuez y chocolate con leche',
+        badge: 'Clásico',
+        prices: { USD: 9.50, COP: 31540, EUR: 8.64, BRL: 54.95, JPY: 1515 },
+        img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 2,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Caldas • Eje Cafetero',
+        name: 'Coffelombia Caldas Reserva',
+        process: 'Supremo Malla 18 • Tueste Medio',
+        notes: 'Cuerpo cremoso, caramelo y cacao',
+        badge: 'Malla 18',
+        prices: { USD: 10.50, COP: 34860, EUR: 9.55, BRL: 60.74, JPY: 1675 },
+        img: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 3,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Risaralda • Eje Cafetero',
+        name: 'Coffelombia Risaralda Intenso',
+        process: 'Tueste Medio-Alto / Oscuro',
+        notes: 'Baja acidez, ideal para espresso y greca',
+        badge: 'Intenso',
+        prices: { USD: 9.50, COP: 31540, EUR: 8.64, BRL: 54.95, JPY: 1515 },
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 4,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Quindío • Eje Cafetero',
+        name: 'Coffelombia Quindío Miel',
+        process: 'Proceso Honey',
+        notes: 'Dulzura pronunciada a miel de abejas y durazno',
+        badge: 'Honey',
+        prices: { USD: 12.50, COP: 41500, EUR: 11.37, BRL: 72.31, JPY: 1993 },
+        img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 5,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Caldas • Eje Cafetero',
+        name: 'Coffelombia Caldas Sol',
+        process: 'Proceso Natural',
+        notes: 'Cuerpo licoroso, frutos rojos y vino tinto',
+        badge: 'Natural',
+        prices: { USD: 13.50, COP: 44820, EUR: 12.28, BRL: 78.09, JPY: 2153 },
+        img: 'https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 6,
+        category: 'eje',
+        type: 'roasted',
+        origin: 'Eje Cafetero',
+        name: 'Coffelombia Eje Descafeinado',
+        process: 'Proceso Natural EA (Caña)',
+        notes: 'Sin cafeína, mantiene notas a chocolate y almendra',
+        badge: 'Descafeinado',
+        prices: { USD: 11.50, COP: 38180, EUR: 10.46, BRL: 66.52, JPY: 1834 },
+        img: 'https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // --- 2. LÍNEA ORIGEN TOLIMA — ESPECIALIDAD DE LA CASA ---
+      {
+        id: 7,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Planadas • Tolima',
+        name: 'Coffelombia Planadas Origen',
+        process: 'Lavado • Variedad Caturra',
+        notes: 'Acidez cítrica balanceada, mandarina y panela',
+        badge: 'Especialidad',
+        prices: { USD: 11.00, COP: 36520, EUR: 10.01, BRL: 63.63, JPY: 1754 },
+        img: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 8,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Líbano • Tolima',
+        name: 'Coffelombia Líbano Altura',
+        process: 'Lavado • Tueste Medio',
+        notes: 'Notas florales suaves, caramelo y cacao oscuro',
+        badge: 'Altura',
+        prices: { USD: 10.50, COP: 34860, EUR: 9.55, BRL: 60.74, JPY: 1675 },
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 9,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Chaparral • Tolima',
+        name: 'Coffelombia Chaparral Dulce',
+        process: 'Proceso Honey',
+        notes: 'Caña de azúcar, frutos amarillos y miel',
+        badge: 'Honey',
+        prices: { USD: 13.00, COP: 43160, EUR: 11.82, BRL: 75.20, JPY: 2073 },
+        img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 10,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Cajamarca • Tolima',
+        name: 'Coffelombia Cajamarca Exótico',
+        process: 'Proceso Natural',
+        notes: 'Acidez vibrante, manzana roja y frutos del bosque',
+        badge: 'Exótico',
+        prices: { USD: 14.50, COP: 48140, EUR: 13.19, BRL: 83.88, JPY: 2312 },
+        img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 11,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Sur del Tolima',
+        name: 'Coffelombia Pink Bourbon',
+        process: 'Microlote Especial',
+        notes: 'Variedad exótica con jazmín, toronja rosada y miel',
+        badge: 'Microlote Top',
+        prices: { USD: 18.50, COP: 61420, EUR: 16.83, BRL: 107.02, JPY: 2950 },
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 12,
+        category: 'tolima',
+        type: 'roasted',
+        origin: 'Eje Cafetero + Tolima',
+        name: 'Coffelombia Blend de la Casa',
+        process: 'Mezcla Equilibrada',
+        notes: 'Creada para consumo diario e institucional',
+        badge: 'Favorito Casa',
+        prices: { USD: 9.00, COP: 29880, EUR: 8.19, BRL: 52.06, JPY: 1435 },
+        img: 'https://images.unsplash.com/photo-1504630083234-14187a9df0f5?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // --- 3. LÍNEA MATERIA PRIMA (CAFÉ VERDE / ALMENDRA) ---
+      {
+        id: 13,
+        category: 'verde',
+        type: 'green',
+        origin: 'Eje Cafetero • Materia Prima',
+        name: 'Almendra Excelso Eje Cafetero',
+        process: 'Café Verde Lavado',
+        notes: 'Grano verde seleccionado listo para perfiles de tueste',
+        badge: 'Verde / Export',
+        prices: { USD: 8.20, COP: 27224, EUR: 7.46, BRL: 47.43, JPY: 1308 },
+        img: 'https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 14,
+        category: 'verde',
+        type: 'green',
+        origin: 'Tolima • Materia Prima',
+        name: 'Almendra Especial Tolima',
+        process: 'Café Verde Lavado Altura',
+        notes: 'Alta densidad y perfil limpio para tostadores',
+        badge: 'Verde Altura',
+        prices: { USD: 9.00, COP: 29880, EUR: 8.19, BRL: 52.06, JPY: 1435 },
+        img: 'https://images.unsplash.com/photo-1599639957043-f3aa5c986398?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 15,
+        category: 'verde',
+        type: 'green',
+        origin: 'Lotes Seleccionados • Verde',
+        name: 'Almendra Procesos Especiales',
+        process: 'Honey / Natural en Verde',
+        notes: 'Lotes seleccionados en verde para tostadores artesanales',
+        badge: 'Verde Especial',
+        prices: { USD: 11.80, COP: 39176, EUR: 10.73, BRL: 68.26, JPY: 1882 },
+        img: 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // --- 4. LÍNEA CONVENIENCIA Y SUBPRODUCTOS ---
+      {
+        id: 16,
+        category: 'conveniencia',
+        type: 'unit',
+        unitLabel: 'Caja x 10 sobres',
+        origin: 'Origen Tolima • Listo para filtrar',
+        name: 'Coffelombia Drip Coffee',
+        process: 'Sobres de filtro por goteo',
+        notes: 'Café molido del Tolima listo en cualquier lugar',
+        badge: 'Práctico',
+        prices: { USD: 8.50, COP: 28220, EUR: 7.73, BRL: 49.17, JPY: 1356 },
+        img: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 17,
+        category: 'conveniencia',
+        type: 'unit',
+        unitLabel: 'Caja x 10 cápsulas',
+        origin: 'Colombia • Compatibles',
+        name: 'Coffelombia Cápsulas Compatibles',
+        process: 'Intensidad Media y Alta',
+        notes: 'Café tostado y molido colombiano en cápsula',
+        badge: 'Cápsulas',
+        prices: { USD: 6.50, COP: 21580, EUR: 5.91, BRL: 37.60, JPY: 1037 },
+        img: 'https://images.unsplash.com/photo-1585494156145-1c60a4fe952b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 18,
+        category: 'conveniencia',
+        type: 'unit',
+        unitLabel: 'Frasco 100g / Doypack',
+        origin: '100% Colombiano',
+        name: 'Coffelombia Liofilizado Premium',
+        process: 'Soluble Instantáneo',
+        notes: 'Conserva aroma y notas auténticas al instante',
+        badge: 'Liofilizado',
+        prices: { USD: 7.80, COP: 25896, EUR: 7.09, BRL: 45.12, JPY: 1244 },
+        img: 'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 19,
+        category: 'conveniencia',
+        type: 'unit',
+        unitLabel: 'Bolsa 150g',
+        origin: 'Lotes Honey / Natural',
+        name: 'Infusión de Cáscara de Café',
+        process: 'Pulpa deshidratada',
+        notes: 'Té antioxidante dulce con notas frutales',
+        badge: 'Sostenible',
+        prices: { USD: 5.50, COP: 18260, EUR: 5.00, BRL: 31.82, JPY: 877 },
+        img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // --- 5. LÍNEA ACCESORIOS Y MÉTODOS DE PREPARACIÓN ---
+      {
+        id: 20,
+        category: 'accesorios',
+        type: 'unit',
+        unitLabel: 'Unidad (6 tazas)',
+        origin: 'Accesorios Coffelombia',
+        name: 'Cafetera Greca / Italiana',
+        process: 'Aluminio o acero inoxidable',
+        notes: 'Extracción clásica con cuerpo intenso (3, 6 y 9 tazas)',
+        badge: 'Método',
+        prices: { USD: 16.00, COP: 53120, EUR: 14.55, BRL: 92.56, JPY: 2552 },
+        img: 'https://images.unsplash.com/photo-1522992319-0365e5f11656?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 21,
+        category: 'accesorios',
+        type: 'unit',
+        unitLabel: 'Unidad (600ml)',
+        origin: 'Accesorios Coffelombia',
+        name: 'Prensa Francesa Borosilicato',
+        process: 'Vidrio resistente al calor',
+        notes: 'Ideal para resaltar aceites naturales y cuerpo',
+        badge: 'Método',
+        prices: { USD: 14.00, COP: 46480, EUR: 12.73, BRL: 80.99, JPY: 2233 },
+        img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 22,
+        category: 'accesorios',
+        type: 'unit',
+        unitLabel: 'Set Cerámica + Jarra',
+        origin: 'Accesorios Coffelombia',
+        name: 'Método de Goteo V60 + Jarra',
+        process: 'Cono vertedor + servidor',
+        notes: 'Extracción limpia y brillante para cafés especiales',
+        badge: 'Barista',
+        prices: { USD: 19.50, COP: 64740, EUR: 17.74, BRL: 112.80, JPY: 3110 },
+        img: 'https://images.unsplash.com/photo-1545665277-5937489579f2?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 23,
+        category: 'accesorios',
+        type: 'unit',
+        unitLabel: 'Unidad Acero Inox',
+        origin: 'Accesorios Coffelombia',
+        name: 'Molino Manual Muelas Cónicas',
+        process: 'Ajuste de molienda preciso',
+        notes: 'Para espresso, filtrado V60 o prensa francesa',
+        badge: 'Molienda',
+        prices: { USD: 24.00, COP: 79680, EUR: 21.83, BRL: 138.83, JPY: 3827 },
+        img: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 24,
+        category: 'accesorios',
+        type: 'unit',
+        unitLabel: 'Paquete x 100 und',
+        origin: 'Accesorios Coffelombia',
+        name: 'Filtros de Papel Ecológicos',
+        process: 'Tamaño 01 y 02',
+        notes: 'Repuestos biodegradables para métodos de goteo',
+        badge: 'Repuesto',
+        prices: { USD: 4.50, COP: 14940, EUR: 4.10, BRL: 26.03, JPY: 718 },
+        img: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    // Multipliers exactos según tus notas de portafolio:
+    // Tostado (base 500g = 1.0): 250g -> 0.55 | 500g -> 1.0 | 1kg -> 1.85 | 5kg -> 10 * 0.88 (12% desc) | 10kg -> 20 * 0.82 (18% desc)
+    const ROASTED_SIZES = [
+      { id: '250g', label: '250g', factor: 0.55, tag: '' },
+      { id: '500g', label: '500g', factor: 1.00, tag: 'Base' },
+      { id: '1kg',  label: '1kg',  factor: 1.85, tag: '' },
+      { id: '5kg',  label: '5kg',  factor: 10 * 0.88, tag: '-12%' },
+      { id: '10kg', label: '10kg', factor: 20 * 0.82, tag: '-18%' }
+    ];
+
+    // Café verde (base 1kg = 1.0): 1kg -> 1.0 | 5kg -> 5 * 0.88 (-12%) | 10kg -> 10 * 0.82 (-18%)
+    const GREEN_SIZES = [
+      { id: '1kg',  label: '1kg',  factor: 1.00, tag: 'Base' },
+      { id: '5kg',  label: '5kg',  factor: 5 * 0.88, tag: '-12%' },
+      { id: '10kg', label: '10kg', factor: 10 * 0.82, tag: '-18%' }
+    ];
+
+    // 2. DICCIONARIO DE TRADUCCIONES (ES, EN, FR, PT-BR, JA)
+    const TRANSLATIONS = {
+      es: {
+        topBanner: 'Tienda Física en Plaza Imperial (Bogotá) • Exportación FOB & Envíos a toda Colombia',
+        navOrigin: 'Origen & Alianza',
+        navCatalog: 'Portafolio (24)',
+        navGuides: 'Guía Casera',
+        navExperiences: 'Catas & B2B',
+        navReviews: 'Reseñas',
+        navLocation: 'Tienda Bogotá',
+        cartBtn: 'Mi Pedido',
+        heroBadge: 'Alianza Directa: Eje Cafetero & Tolima • Bogotá',
+        heroTitle: 'No solo tomamos café: vivimos la cultura de nuestra tierra en cada taza.',
+        heroSubtitle: 'En Coffelombia unimos el trabajo honesto de familias caficultoras del Tolima y el Eje Cafetero con una experiencia cálida y acogedora en Bogotá. Llévalo a casa, compártelo en nuestra tienda o expórtalo al mundo.',
+        heroCtaPrimary: 'Explorar las 24 Referencias',
+        heroCtaSecondary: 'Reservar Cata o Cotizar B2B',
+        statRefs: 'Referencias en Portafolio',
+        statDirect: 'Alianza Campesina Directa',
+        statExport: 'Importación & Exportación',
+        heroCardQuote: '"Desde que llegas hasta que te vas, queremos que sientas el abrazo de nuestras montañas cafeteras."',
+        heroFloatTitle: 'Tueste Fresco Semanal',
+        heroFloatDesc: 'Grano entero, molido a medida y almendra verde.',
+        originEyebrow: 'Nuestra Esencia',
+        originTitle: 'De las manos campesinas del Tolima y Eje Cafetero a tu mesa',
+        originSubtitle: 'Creemos que el café colombiano merece presentarse con calidez, respeto y orgullo cultural. Trabajamos hombro a hombro con caficultores aliados para garantizar comercio justo y trazabilidad real.',
+        catalogEyebrow: 'Portafolio Oficial • 24 Referencias',
+        catalogTitle: 'Nuestros Cafés, Almendra Verde y Métodos',
+        catalogDesc: 'Selecciona presentación, gramaje o tipo de molienda directamente en cada ficha. Los precios institucionales (5kg y 10kg) incluyen descuento por volumen automático.',
+        tabAll: 'Todas (24)',
+        tabEje: '1. Eje Cafetero (6)',
+        tabTolima: '2. Origen Tolima (6)',
+        tabVerde: '3. Café Verde / Almendra (3)',
+        tabConv: '4. Conveniencia & Subproductos (4)',
+        tabAcc: '5. Accesorios & Métodos (5)',
+        addBtn: 'Agregar al Pedido',
+        grainWhole: 'En Grano',
+        grainGround: 'Molido',
+        reviewsEyebrow: 'Comunidad Coffelombia',
+        reviewsTitle: 'Lo que dicen quienes ya vivieron la experiencia',
+        leaveReviewTitle: 'Comparte tu reseña',
+        revSubmit: 'Publicar Reseña',
+        cartDrawerTitle: 'Tu Pedido Coffelombia',
+        cartTotalLabel: 'Total Estimado:',
+        cartCheckoutBtn: 'Confirmar Pedido por WhatsApp'
+      },
+      en: {
+        topBanner: 'Physical Store at Plaza Imperial (Bogotá) • FOB Export & Nationwide Shipping in Colombia',
+        navOrigin: 'Origin & Alliance',
+        navCatalog: 'Portfolio (24)',
+        navGuides: 'Home Brew Guide',
+        navExperiences: 'Tastings & B2B',
+        navReviews: 'Reviews',
+        navLocation: 'Bogotá Store',
+        cartBtn: 'My Order',
+        heroBadge: 'Direct Farmer Alliance: Coffee Axis & Tolima • Bogotá',
+        heroTitle: 'We don’t just drink coffee: we live the culture of our land in every cup.',
+        heroSubtitle: 'At Coffelombia we unite the honest work of coffee-growing families from Tolima and the Coffee Axis with a warm, welcoming experience in Bogotá. Take it home, enjoy it in-store, or export it worldwide.',
+        heroCtaPrimary: 'Explore All 24 References',
+        heroCtaSecondary: 'Book Tasting or B2B Quote',
+        statRefs: 'Portfolio References',
+        statDirect: 'Direct Farmer Alliance',
+        statExport: 'Import & FOB Export',
+        heroCardQuote: '"From the moment you arrive until you leave, we want you to feel the embrace of our coffee mountains."',
+        heroFloatTitle: 'Fresh Weekly Roasting',
+        heroFloatDesc: 'Whole bean, custom ground, and green coffee.',
+        originEyebrow: 'Our Essence',
+        originTitle: 'From the farming hands of Tolima & Coffee Axis to your table',
+        originSubtitle: 'We believe Colombian coffee deserves to be presented with warmth, respect, and cultural pride. We work side by side with allied farmers to ensure fair trade and true traceability.',
+        catalogEyebrow: 'Official Portfolio • 24 References',
+        catalogTitle: 'Our Coffees, Green Beans & Brewing Gear',
+        catalogDesc: 'Select weight or grind type directly on each product card. Institutional bags (5kg & 10kg) automatically apply volume discounts.',
+        tabAll: 'All (24)',
+        tabEje: '1. Coffee Axis (6)',
+        tabTolima: '2. Tolima Origin (6)',
+        tabVerde: '3. Green Coffee Beans (3)',
+        tabConv: '4. Convenience & Cascara (4)',
+        tabAcc: '5. Brewing Accessories (5)',
+        addBtn: 'Add to Order',
+        grainWhole: 'Whole Bean',
+        grainGround: 'Ground',
+        reviewsEyebrow: 'Coffelombia Community',
+        reviewsTitle: 'What visitors and coffee lovers say',
+        leaveReviewTitle: 'Share your review',
+        revSubmit: 'Post Review',
+        cartDrawerTitle: 'Your Coffelombia Order',
+        cartTotalLabel: 'Estimated Total:',
+        cartCheckoutBtn: 'Confirm Order via WhatsApp'
+      },
+      fr: {
+        topBanner: 'Boutique Physique à Plaza Imperial (Bogotá) • Exportation FOB & Livraison en Colombie',
+        navOrigin: 'Origine & Alliance',
+        navCatalog: 'Catalogue (24)',
+        navGuides: 'Guide Maison',
+        navExperiences: 'Dégustations & B2B',
+        navReviews: 'Avis',
+        navLocation: 'Boutique Bogotá',
+        cartBtn: 'Ma Commande',
+        heroBadge: 'Alliance Directe : Axe Caféier & Tolima • Bogotá',
+        heroTitle: 'Nous ne buvons pas seulement du café : nous vivons la culture de notre terre à chaque tasse.',
+        heroSubtitle: 'Chez Coffelombia, nous unissons le travail honnête des familles caféicultures du Tolima et de l’Axe Caféier à une expérience chaleureuse à Bogotá. Emportez-le chez vous ou exportez-le dans le monde.',
+        heroCtaPrimary: 'Explorer les 24 Références',
+        heroCtaSecondary: 'Réserver Dégustation / Devis B2B',
+        statRefs: 'Références au Catalogue',
+        statDirect: 'Alliance Paysanne Directe',
+        statExport: 'Importation & Exportation',
+        heroCardQuote: '"De votre arrivée jusqu’à votre départ, ressentez la chaleur de nos montagnes caféières."',
+        heroFloatTitle: 'Torréfaction Fraîche',
+        heroFloatDesc: 'En grains, moulu sur mesure et café vert.',
+        originEyebrow: 'Notre Essence',
+        originTitle: 'Des mains paysannes du Tolima et de l’Axe Caféier à votre table',
+        originSubtitle: 'Le café colombien mérite d’être présenté avec chaleur et fierté culturelle. Nous travaillons main dans la main avec nos producteurs alliés.',
+        catalogEyebrow: 'Portefeuille Officiel • 24 Références',
+        catalogTitle: 'Nos Cafés, Café Vert et Méthodes',
+        catalogDesc: 'Choisissez le grammage ou la mouture directement sur chaque fiche. Les formats institutionnels (5kg et 10kg) incluent une remise sur volume.',
+        tabAll: 'Toutes (24)',
+        tabEje: '1. Axe Caféier (6)',
+        tabTolima: '2. Origine Tolima (6)',
+        tabVerde: '3. Café Vert (3)',
+        tabConv: '4. Pratique & Cascara (4)',
+        tabAcc: '5. Accessoires & Méthodes (5)',
+        addBtn: 'Ajouter au Panier',
+        grainWhole: 'En Grains',
+        grainGround: 'Moulu',
+        reviewsEyebrow: 'Communauté Coffelombia',
+        reviewsTitle: 'Ce que disent nos clients',
+        leaveReviewTitle: 'Partagez votre avis',
+        revSubmit: 'Publier l’Avis',
+        cartDrawerTitle: 'Votre Commande Coffelombia',
+        cartTotalLabel: 'Total Estimé :',
+        cartCheckoutBtn: 'Confirmer via WhatsApp'
+      },
+      pt: {
+        topBanner: 'Loja Física no Plaza Imperial (Bogotá) • Exportação FOB & Envios para toda a Colômbia',
+        navOrigin: 'Origem & Aliança',
+        navCatalog: 'Portfólio (24)',
+        navGuides: 'Guia Caseiro',
+        navExperiences: 'Degustações & B2B',
+        navReviews: 'Avaliações',
+        navLocation: 'Loja Bogotá',
+        cartBtn: 'Meu Pedido',
+        heroBadge: 'Aliança Direta: Eixo Cafeeiro & Tolima • Bogotá',
+        heroTitle: 'Não apenas tomamos café: vivemos a cultura da nossa terra em cada xícara.',
+        heroSubtitle: 'Na Coffelombia unimos o trabalho honesto de famílias cafeicultoras de Tolima e do Eixo Cafeeiro com uma experiência acolhedora em Bogotá. Leve para casa ou exporte para o mundo.',
+        heroCtaPrimary: 'Explorar as 24 Referências',
+        heroCtaSecondary: 'Reservar Degustação ou Cotação B2B',
+        statRefs: 'Referências no Portfólio',
+        statDirect: 'Aliança Camponesa Direta',
+        statExport: 'Importação & Exportação',
+        heroCardQuote: '"Desde a sua chegada até a saída, queremos que sinta o abraço das nossas montanhas cafeeiras."',
+        heroFloatTitle: 'Torra Fresca Semanal',
+        heroFloatDesc: 'Em grãos, moído na hora e café verde.',
+        originEyebrow: 'Nossa Essência',
+        originTitle: 'Das mãos camponesas de Tolima e do Eixo Cafeeiro para a sua mesa',
+        originSubtitle: 'Acreditamos que o café colombiano merece ser apresentado com calor humano e orgulho cultural.',
+        catalogEyebrow: 'Portfólio Oficial • 24 Referências',
+        catalogTitle: 'Nossos Cafés, Café Verde e Métodos',
+        catalogDesc: 'Selecione o peso ou tipo de moagem diretamente em cada cartão. Pacotes institucionais (5kg e 10kg) já incluem desconto por volume.',
+        tabAll: 'Todas (24)',
+        tabEje: '1. Eixo Cafeeiro (6)',
+        tabTolima: '2. Origem Tolima (6)',
+        tabVerde: '3. Café Verde (3)',
+        tabConv: '4. Conveniência & Cáscara (4)',
+        tabAcc: '5. Acessórios & Métodos (5)',
+        addBtn: 'Adicionar ao Pedido',
+        grainWhole: 'Em Grãos',
+        grainGround: 'Moído',
+        reviewsEyebrow: 'Comunidade Coffelombia',
+        reviewsTitle: 'O que dizem quem já viveu a experiência',
+        leaveReviewTitle: 'Deixe sua avaliação',
+        revSubmit: 'Publicar Avaliação',
+        cartDrawerTitle: 'Seu Pedido Coffelombia',
+        cartTotalLabel: 'Total Estimado:',
+        cartCheckoutBtn: 'Confirmar Pedido pelo WhatsApp'
+      },
+      ja: {
+        topBanner: 'ボゴタ実店舗（Plaza Imperial） • FOB輸出＆コロンビア国内配送対応',
+        navOrigin: '産地と提携',
+        navCatalog: '商品一覧 (24)',
+        navGuides: '抽出ガイド',
+        navExperiences: '試飲＆法人取引',
+        navReviews: 'お客様の声',
+        navLocation: 'ボゴタ店舗',
+        cartBtn: '注文リスト',
+        heroBadge: '生産者直接提携：コーヒー軸地帯＆トリマ県 • ボゴタ',
+        heroTitle: 'ただコーヒーを飲むのではなく、一杯ごとにコロンビアの文化を体験する。',
+        heroSubtitle: 'Coffelombiaは、トリマ県とコーヒー軸地帯の農家との誠実な提携と、ボゴタでの温かく心地よい体験を結びつけます。ご自宅用から世界へのFOB輸出まで対応。',
+        heroCtaPrimary: '全24種類のラインナップを見る',
+        heroCtaSecondary: 'テイスティング予約・法人見積',
+        statRefs: '取扱商品数',
+        statDirect: '農家との直接提携',
+        statExport: '輸出入・FOB対応',
+        heroCardQuote: '「ご来店からお帰りになるまで、コロンビアのコーヒー山脈の温もりを感じてください。」',
+        heroFloatTitle: '毎週新鮮焙煎',
+        heroFloatDesc: '豆のまま・中挽き・生豆（グリーンビーンズ）対応',
+        originEyebrow: '私たちの原点',
+        originTitle: 'トリマとコーヒー軸地帯の生産者の手からあなたの食卓へ',
+        originSubtitle: 'コロンビアコーヒーの誇りと温かさを大切にし、生産者と共に歩んでいます。',
+        catalogEyebrow: '公式ポートフォリオ • 全24種',
+        catalogTitle: '焙煎豆・生豆・抽出器具ラインナップ',
+        catalogDesc: '各カードで容量や挽き方を選択できます。業務用（5kg・10kg）は自動的にボリューム割引が適用されます。',
+        tabAll: 'すべて (24)',
+        tabEje: '1. コーヒー軸地帯 (6)',
+        tabTolima: '2. トリマ県スペシャルティ (6)',
+        tabVerde: '3. 生豆・グリーンビーンズ (3)',
+        tabConv: '4. ドリップ・カプセル・カスカラ (4)',
+        tabAcc: '5. 抽出器具・アクセサリー (5)',
+        addBtn: '注文に追加',
+        grainWhole: '豆のまま',
+        grainGround: '挽き豆',
+        reviewsEyebrow: 'Coffelombia コミュニティ',
+        reviewsTitle: 'お客様の体験レビュー',
+        leaveReviewTitle: 'レビューを投稿する',
+        revSubmit: 'レビューを送信',
+        cartDrawerTitle: 'ご注文内容',
+        cartTotalLabel: '合計金額（目安）:',
+        cartCheckoutBtn: 'WhatsAppで注文を確定'
+      }
+    };
+
+    // 3. ESTADO GLOBAL DE LA APLICACIÓN
+    let currentLang = 'es';
+    let currentCurrency = 'COP';
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let cart = [];
+
+    // Estado seleccionado por tarjeta (molienda y gramaje)
+    const cardSelections = {};
+    PRODUCTS.forEach(p => {
+      cardSelections[p.id] = {
+        grind: 'Grano',
+        size: p.type === 'roasted' ? '500g' : (p.type === 'green' ? '1kg' : 'unit')
+      };
+    });
+
+    // Reseñas iniciales (se complementan con localStorage)
+    const DEFAULT_REVIEWS = [
+      {
+        id: 101,
+        name: 'Laura Martínez',
+        city: 'Bogotá, Colombia',
+        rating: 5,
+        product: 'Experiencia en Tienda Plaza Imperial',
+        comment: 'Fui con mi familia en Suba y la atención es súper acogedora. Nos explicaron la diferencia entre el café del Tolima y el Eje Cafetero mientras probábamos un V60. ¡Volvemos seguro!'
+      },
+      {
+        id: 102,
+        name: 'Jean-Luc Moreau',
+        city: 'Lyon, Francia',
+        rating: 5,
+        product: 'Coffelombia Pink Bourbon (Microlote)',
+        comment: 'Un café extraordinario con notas florales y toronja muy limpias. Llevé varias bolsas de 500g de regreso a Francia y la frescura del tueste es impecable.'
+      },
+      {
+        id: 103,
+        name: 'Carlos Andrés Mejía',
+        city: 'Chía, Cundinamarca',
+        rating: 5,
+        product: 'Coffelombia Quindío Miel (Honey)',
+        comment: 'Lo pido en grano de 1kg para mi casa y el dulzor a miel y durazno en prensa francesa es otro nivel. El pago por Nequi y la entrega fueron muy rápidos.'
+      },
+      {
+        id: 104,
+        name: 'Kenji Takahashi',
+        city: 'Tokio, Japón',
+        rating: 5,
+        product: 'Pedido Institucional / Café Verde',
+        comment: 'Excelente trazabilidad en las muestras de almendra especial del Tolima. Muy buena comunicación para cotización FOB.'
+      }
+    ];
+
+    let reviews = JSON.parse(localStorage.getItem('coffelombia_reviews')) || DEFAULT_REVIEWS;
+
+    // 4. FORMATEO DE PRECIOS MULTI-MONEDA
+    function formatPrice(amount, currency) {
+      switch (currency) {
+        case 'COP':
+          return '$' + Math.round(amount).toLocaleString('es-CO') + ' COP';
+        case 'USD':
+          return '$' + amount.toFixed(2) + ' USD';
+        case 'EUR':
+          return '€' + amount.toFixed(2).replace('.', ',');
+        case 'BRL':
+          return 'R$ ' + amount.toFixed(2).replace('.', ',');
+        case 'JPY':
+          return '¥' + Math.round(amount).toLocaleString('ja-JP');
+        default:
+          return '$' + amount.toFixed(2);
+      }
+    }
+
+    function getCalculatedPrice(product, sizeId, currency) {
+      const basePrice = product.prices[currency];
+      if (product.type === 'roasted') {
+        const sizeObj = ROASTED_SIZES.find(s => s.id === sizeId) || ROASTED_SIZES[1];
+        return basePrice * sizeObj.factor;
+      }
+      if (product.type === 'green') {
+        const sizeObj = GREEN_SIZES.find(s => s.id === sizeId) || GREEN_SIZES[0];
+        return basePrice * sizeObj.factor;
+      }
+      return basePrice;
+    }
+
+    // 5. RENDERIZADO DEL CATÁLOGO (24 REFERENCIAS)
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.origin.toLowerCase().includes(q) ||
+          p.notes.toLowerCase().includes(q) ||
+          p.process.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-crema/50 rounded-3xl border border-espresso/10">
+            <i class="fa-solid fa-mug-saucer text-3xl text-espresso/40 mb-3"></i>
+            <p class="font-bold text-espresso">No encontramos referencias con ese filtro.</p>
+            <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-terracota underline">Ver las 24 referencias</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const sel = cardSelections[product.id];
+        const finalPrice = getCalculatedPrice(product, sel.size, currentCurrency);
+
+        // Controles de Molienda (solo café tostado)
+        let grindControls = '';
+        if (product.type === 'roasted') {
+          grindControls = `
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold text-espresso/60 uppercase tracking-wider">Molienda:</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="updateCardOption(${product.id}, 'grind', 'Grano')"
+                  class="py-1.5 px-2 rounded-lg text-xs font-semibold border transition-all ${sel.grind === 'Grano' ? 'bg-espresso text-pergamino border-espresso' : 'bg-pergamino/60 text-espresso border-espresso/15 hover:bg-crema'}">
+                  <i class="fa-solid fa-seedling mr-1 text-[10px]"></i>${t.grainWhole}
+                </button>
+                <button type="button" onclick="updateCardOption(${product.id}, 'grind', 'Molido')"
+                  class="py-1.5 px-2 rounded-lg text-xs font-semibold border transition-all ${sel.grind === 'Molido' ? 'bg-espresso text-pergamino border-espresso' : 'bg-pergamino/60 text-espresso border-espresso/15 hover:bg-crema'}">
+                  <i class="fa-solid fa-mortar-pestle mr-1 text-[10px]"></i>${t.grainGround}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Controles de Gramaje (tostado o verde)
+        let sizeControls = '';
+        if (product.type === 'roasted' || product.type === 'green') {
+          const sizesList = product.type === 'roasted' ? ROASTED_SIZES : GREEN_SIZES;
+          sizeControls = `
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold text-espresso/60 uppercase tracking-wider">Presentación:</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${sizesList.map(s => `
+                  <button type="button" onclick="updateCardOption(${product.id}, 'size', '${s.id}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all flex items-center gap-1 ${sel.size === s.id ? 'bg-terracota text-white border-terracota shadow-sm' : 'bg-pergamino/60 text-espresso border-espresso/15 hover:bg-crema'}">
+                    <span>${s.label}</span>
+                    ${s.tag && s.tag !== 'Base' ? `<span class="text-[9px] px-1 rounded ${sel.size === s.id ? 'bg-white/20 text-white' : 'bg-cafetalLight text-cafetal'}">${s.tag}</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          sizeControls = `
+            <div class="pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-crema text-espresso text-xs font-semibold">
+                <i class="fa-solid fa-box text-terracota text-[11px]"></i> ${product.unitLabel}
+              </span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-3xl border border-espresso/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+            <div>
+              <!-- Imagen Producto -->
+              <div class="relative h-48 overflow-hidden bg-crema">
+                <img
+                  src="${product.img}"
+                  onerror="this.src='https://placehold.co/600x400/2C1A12/FAF6F0?text=Coffelombia'"
+                  alt="${product.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 bg-espresso/90 text-pergamino text-[11px] font-bold px-3 py-1 rounded-full">
+                  #${product.id} • ${product.badge}
+                </span>
+              </div>
+
+              <!-- Info Producto -->
+              <div class="p-5 space-y-3">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-cafetal">${product.origin}</p>
+                  <h3 class="text-lg font-bold text-espresso leading-snug mt-0.5">${product.name}</h3>
+                  <p class="text-xs font-medium text-espresso/65">${product.process}</p>
+                </div>
+
+                <p class="text-xs text-espresso/80 bg-pergamino p-2.5 rounded-xl border border-espresso/5">
+                  <i class="fa-solid fa-leaf text-terracota mr-1"></i> ${product.notes}
+                </p>
+
+                <!-- Selectores dinámicos -->
+                <div class="space-y-2.5 pt-1">
+                  ${grindControls}
+                  ${sizeControls}
+                </div>
+              </div>
+            </div>
+
+            <!-- Precio y Botón Agregar -->
+            <div class="p-5 pt-0 mt-2">
+              <div class="pt-3 border-t border-espresso/10 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-espresso/55 font-bold">Precio</span>
+                  <span class="font-editorial text-lg font-bold text-espresso">${formatPrice(finalPrice, currentCurrency)}</span>
+                </div>
+                <button type="button" onclick="addToCart(${product.id})"
+                  class="bg-espresso hover:bg-terracota text-pergamino text-xs font-bold px-4 py-2.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>${t.addBtn}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.updateCardOption = function(productId, key, value) {
+      cardSelections[productId][key] = value;
+      renderProducts();
+    };
+
+    window.resetFilters = function() {
+      currentCategory = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active', 'bg-espresso', 'text-pergamino'));
+      document.querySelector('.tab-btn[data-cat="all"]').classList.add('tab-active');
+      renderProducts();
+    };
+
+    // 6. CARRITO DE COMPRAS
+    window.addToCart = function(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const sel = cardSelections[productId];
+      const unitPrice = getCalculatedPrice(product, sel.size, currentCurrency);
+
+      let variantDesc = '';
+      if (product.type === 'roasted') {
+        variantDesc = `${sel.grind} • ${sel.size}`;
+      } else if (product.type === 'green') {
+        variantDesc = `Almendra Verde • ${sel.size}`;
+      } else {
+        variantDesc = product.unitLabel;
+      }
+
+      const cartKey = `${productId}-${variantDesc}`;
+      const existing = cart.find(item => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          productId: product.id,
+          name: product.name,
+          variant: variantDesc,
+          size: sel.size,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Agregado: ${product.name} (${variantDesc})`);
+    };
+
+    window.changeCartQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const totalEl = document.getElementById('cartTotalAmount');
+      const checkoutSec = document.getElementById('checkoutSection');
+      const whatsappBtn = document.getElementById('sendOrderWhatsappBtn');
+
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      badge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-crema text-espresso/40 flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <p class="font-bold text-espresso">Tu pedido está vacío</p>
+            <p class="text-xs text-espresso/65">Explora nuestras 24 referencias y arma tu selección.</p>
+          </div>
+        `;
+        checkoutSec.classList.add('hidden');
+        whatsappBtn.disabled = true;
+        totalEl.textContent = formatPrice(0, currentCurrency);
+        return;
+      }
+
+      checkoutSec.classList.remove('hidden');
+      whatsappBtn.disabled = false;
+
+      let grandTotal = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        const product = PRODUCTS.find(p => p.id === item.productId);
+        const currentUnitPrice = getCalculatedPrice(product, item.size, currentCurrency);
+        const subtotal = currentUnitPrice * item.qty;
+        grandTotal += subtotal;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-espresso/10 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 class="font-bold text-espresso text-sm truncate">${item.name}</h4>
+              <p class="text-xs text-terracota font-semibold">${item.variant}</p>
+              <p class="text-xs text-espresso/75 mt-1 font-bold">${formatPrice(subtotal, currentCurrency)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-pergamino px-2 py-1 rounded-xl border border-espresso/10 shrink-0">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg hover:bg-crema text-espresso font-bold text-xs">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg hover:bg-crema text-espresso font-bold text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatPrice(grandTotal, currentCurrency);
+    }
+
+    // 7. MURO DE RESEÑAS INTERACTIVO
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      const countEl = document.getElementById('totalReviewsCount');
+      const avgEl = document.getElementById('avgRatingDisplay');
+
+      countEl.textContent = reviews.length;
+      const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+      avgEl.textContent = avg;
+
+      list.innerHTML = reviews.map(r => {
+        const starsHtml = Array.from({ length: 5 }, (_, i) =>
+          `<i class="fa-solid fa-star ${i < r.rating ? 'text-dorado' : 'text-espresso/20'}"></i>`
+        ).join('');
+
+        return `
+          <div class="bg-white p-5 rounded-3xl border border-espresso/10 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1 text-xs">${starsHtml}</div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cafetalLight text-cafetal truncate max-w-[160px]">
+                  ${r.product}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-espresso/85 leading-relaxed italic">"${r.comment}"</p>
+            </div>
+            <div class="pt-2.5 border-t border-espresso/10 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-espresso text-pergamino flex items-center justify-center font-bold text-xs">
+                ${r.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <p class="text-xs font-bold text-espresso">${r.name}</p>
+                <p class="text-[11px] text-espresso/60">${r.city || 'Cliente Coffelombia'}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Selector de estrellas del formulario de reseñas
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.star, 10);
+        document.getElementById('reviewRatingValue').value = val;
+        document.querySelectorAll('.star-btn').forEach((b, idx) => {
+          b.classList.toggle('text-dorado', idx < val);
+          b.classList.toggle('text-espresso/25', idx >= val);
+        });
+      });
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newReview = {
+        id: Date.now(),
+        name: document.getElementById('revNameInput').value.trim(),
+        city: document.getElementById('revCityInput').value.trim() || 'Bogotá, Colombia',
+        rating: parseInt(document.getElementById('reviewRatingValue').value, 10),
+        product: document.getElementById('revProductSelect').value,
+        comment: document.getElementById('revCommentInput').value.trim()
+      };
+
+      reviews.unshift(newReview);
+      localStorage.setItem('coffelombia_reviews', JSON.stringify(reviews));
+      renderReviews();
+      e.target.reset();
+      showToast('¡Gracias! Tu reseña ya está publicada en el muro.');
+    });
+
+    // 8. CAMBIO DE IDIOMA Y MONEDA SINCRONIZADO
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      renderProducts();
+      updateCartUI();
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      const lang = e.target.value;
+      // Sincroniza divisa sugerida según idioma (el usuario igual puede cambiarla manualmente)
+      const langCurrencyMap = { es: 'COP', en: 'USD', fr: 'EUR', pt: 'BRL', ja: 'JPY' };
+      if (langCurrencyMap[lang]) {
+        currentCurrency = langCurrencyMap[lang];
+        document.getElementById('currencySelect').value = currentCurrency;
+      }
+      applyLanguage(lang);
+    });
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      currentCurrency = e.target.value;
+      renderProducts();
+      updateCartUI();
+    });
+
+    // 9. PESTAÑAS Y BUSCADOR DE CATÁLOGO
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        currentCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // 10. EVENTOS DE DRAWER CARRITO, COPIAR NEQUI Y WHATSAPP
+    const cartOverlay = document.getElementById('cartOverlay');
+    document.getElementById('openCartBtn').addEventListener('click', () => cartOverlay.classList.remove('hidden'));
+    document.getElementById('closeCartBtn').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) cartOverlay.classList.add('hidden');
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Copiar número Nequi
+    document.getElementById('copyNequiBtn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = '3193583182';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Número Nequi (319 358 3182) copiado al portapapeles');
+    });
+
+    // Enviar Pedido Completo a WhatsApp (+57 322 2903343)
+    document.getElementById('sendOrderWhatsappBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const customerName = document.getElementById('customerName').value.trim() || 'Cliente Web';
+      const delivery = document.getElementById('deliveryMethod').value;
+      const address = document.getElementById('customerAddress').value.trim();
+
+      let total = 0;
+      const lines = cart.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        const sub = getCalculatedPrice(prod, item.size, currentCurrency) * item.qty;
+        total += sub;
+        return `• ${item.qty}x ${item.name} (${item.variant}) = ${formatPrice(sub, currentCurrency)}`;
+      }).join('\n');
+
+      const msg = `¡Hola Coffelombia! ☕ Quiero confirmar mi pedido:\n\n` +
+        `*Cliente:* ${customerName}\n` +
+        `*Entrega:* ${delivery}${address ? ` (${address})` : ''}\n` +
+        `*Moneda:* ${currentCurrency}\n\n` +
+        `*Detalle del Pedido:*\n${lines}\n\n` +
+        `*Total Estimado:* ${formatPrice(total, currentCurrency)}\n` +
+        `*Método de Pago:* Transferencia Nequi (319 358 3182)`;
+
+      const url = `https://wa.me/573222903343?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    });
+
+    // Enviar Solicitud de Experiencia / Cotización B2B a WhatsApp
+    document.getElementById('experienceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('expName').value.trim();
+      const type = document.getElementById('expType').value;
+      const detail = document.getElementById('expDetail').value.trim();
+      const city = document.getElementById('expCity').value.trim();
+      const notes = document.getElementById('expNotes').value.trim();
+
+      const msg = `¡Hola Coffelombia! ☕ Me gustaría agendar / cotizar:\n\n` +
+        `*Nombre/Empresa:* ${name}\n` +
+        `*Solicitud:* ${type}\n` +
+        `${detail ? `*Fecha/Volumen:* ${detail}\n` : ''}` +
+        `${city ? `*Ciudad/País:* ${city}\n` : ''}` +
+        `${notes ? `*Detalles:* ${notes}` : ''}`;
+
+      window.open(`https://wa.me/573222903343?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // Toast visual
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderReviews();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
