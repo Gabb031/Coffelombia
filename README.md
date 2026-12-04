@@ -2,7 +2,7 @@
 
 Primera iteración y prototipo conceptual de **Coffelombia**, construido bajo una arquitectura de archivo único para explorar ideas de diseño, estructura visual y experiencia de usuario de manera ágil.
 
-**Demo en vivo (Vercel):** [Ver despliegue en Vercel](https://coffelombia-seven.vercel.app/) *(Reemplaza este enlace con tu URL real)*
+**Demo en vivo (Vercel):** [Ver despliegue en Vercel](https://coffelombia-seven.vercel.app/)
 
 > **Nota:** Si buscas la versión oficial desarrollada desde cero con código modular separado (HTML, CSS y JS), visita el repositorio principal: **[CoffelombiaV2](https://github.com/Gabb031/CoffelombiaV2)**.
 
